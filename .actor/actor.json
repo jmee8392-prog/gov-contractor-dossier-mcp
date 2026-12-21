@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "gov-contractor-dossier-mcp",
+  "title": "Federal Contractor Diligence Dossier (MCP)",
+  "description": "Multi-source federal contractor diligence dossier joining USAspending.gov contract/grant awards, SEC EDGAR XBRL revenue concentration, and optional BYOK SAM.gov open solicitations via Streamable HTTP MCP.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

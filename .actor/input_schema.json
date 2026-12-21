@@ -1,0 +1,56 @@
+{
+  "title": "Federal Contractor Diligence Dossier Input",
+  "description": "Build diligence dossiers for 1 to 20 federal contractors by company name, 12-character UEI, or US public stock ticker.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "companies": {
+      "title": "Companies, UEIs, or Tickers",
+      "type": "array",
+      "description": "List of 1 to 20 contractor names (e.g., Lockheed Martin), 12-char UEIs, or stock tickers (e.g., LMT, PLTR, GD).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "prefill": [
+        "Lockheed Martin",
+        "Palantir"
+      ]
+    },
+    "lookbackDays": {
+      "title": "Award Lookback Window (Days)",
+      "type": "integer",
+      "description": "Trailing lookback window in days for USAspending obligations (30 to 1095).",
+      "default": 365,
+      "minimum": 30,
+      "maximum": 1095
+    },
+    "maxAwardsPerCompany": {
+      "title": "Max Awards per Company",
+      "type": "integer",
+      "description": "Maximum number of top contract awards to include per dossier (1 to 25).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "includeGrants": {
+      "title": "Include Federal Grants",
+      "type": "boolean",
+      "description": "When true, runs an additional USAspending query for federal grants (award types 02-05).",
+      "default": false
+    },
+    "samApiKey": {
+      "title": "SAM.gov API Key (Optional BYOK)",
+      "type": "string",
+      "description": "Optional per-request Login.gov / SAM.gov Opportunities v2 API key to enrich with open solicitations. Never logged or persisted.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "companies"
+  ]
+}

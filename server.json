@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jmee8392-prog/gov-contractor-dossier",
+  "description": "Federal contractor dossier joining USAspending awards, SEC XBRL revenue, and SAM.gov via MCP.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/jmee8392-prog/gov-contractor-dossier-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://steadyedgar--gov-contractor-dossier-mcp.apify.actor/mcp"
+    }
+  ]
+}

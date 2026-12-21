@@ -1,0 +1,7 @@
+{
+  "contractor-dossier": {
+    "eventTitle": "Federal Contractor Diligence Dossier",
+    "eventDescription": "Charged once per billable contractor dossier returned (status in {'ok', 'partial'}). Validation errors, unknown entities, and empty upstream failures are never charged.",
+    "eventPriceUsd": 0.02
+  }
+}

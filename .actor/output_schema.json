@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Federal Contractor Diligence Dossiers",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Contractor Dossiers",
+      "description": "Joined USAspending obligations, top agencies/NAICS/awards, SEC EDGAR XBRL concentration metrics, and optional SAM.gov open solicitations.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

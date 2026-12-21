@@ -1,0 +1,352 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+      "query",
+      "status",
+      "billable",
+      "lookback_days",
+      "total_contract_obligations_usd",
+      "award_count_returned",
+      "sam_status",
+      "sources_queried"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query",
+        "description": "Original company name, 12-char UEI, or ticker supplied."
+      },
+      "status": {
+        "type": "string",
+        "title": "Status",
+        "enum": [
+          "ok",
+          "partial",
+          "not_found",
+          "error"
+        ],
+        "description": "Resolution status of the diligence dossier."
+      },
+      "billable": {
+        "type": "boolean",
+        "title": "Billable",
+        "description": "True only when status is ok or partial and at least one verified award or SEC snapshot resolved."
+      },
+      "recipient_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Recipient Name",
+        "description": "Resolved federal contractor recipient or SEC registrant name."
+      },
+      "uei": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "UEI",
+        "description": "Resolved 12-character Unique Entity Identifier (SAM/USAspending)."
+      },
+      "lookback_days": {
+        "type": "integer",
+        "title": "Lookback Days",
+        "description": "Trailing window in days queried on USAspending."
+      },
+      "total_contract_obligations_usd": {
+        "type": "number",
+        "title": "Contract Obligations (USD)",
+        "description": "Trailing federal contract obligations in USD for the lookback window."
+      },
+      "award_count_returned": {
+        "type": "integer",
+        "title": "Award Count Returned",
+        "description": "Number of top contract awards included in top_awards."
+      },
+      "top_agencies": {
+        "type": "array",
+        "title": "Top Awarding Agencies",
+        "description": "Top federal awarding agencies ranked by obligated USD.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Agency name."
+            },
+            "code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Agency abbreviation or code."
+            },
+            "amount_usd": {
+              "type": "number",
+              "description": "Obligated amount in USD."
+            }
+          }
+        }
+      },
+      "top_naics": {
+        "type": "array",
+        "title": "Top NAICS Codes",
+        "description": "Top NAICS industry categories ranked by obligated USD.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "6-digit NAICS code."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "NAICS industry description."
+            },
+            "amount_usd": {
+              "type": "number",
+              "description": "Obligated amount in USD."
+            }
+          }
+        }
+      },
+      "top_awards": {
+        "type": "array",
+        "title": "Top Contract Awards",
+        "description": "Top individual contract awards ordered by Award Amount descending.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "award_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "awarding_agency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sub_agency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "award_amount_usd": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "start_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "end_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "award_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "generated_internal_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "grant_obligations_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Grant Obligations (USD)",
+        "description": "Trailing federal grant obligations in USD when includeGrants is true; otherwise null."
+      },
+      "sec_cik": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "SEC CIK",
+        "description": "10-digit zero-padded SEC Central Index Key if publicly traded."
+      },
+      "sec_ticker": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "SEC Ticker",
+        "description": "Primary US stock ticker symbol if publicly traded."
+      },
+      "sec_annual_revenue_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "SEC Annual Revenue (USD)",
+        "description": "Latest 10-K / 10-K/A annual USD revenue from SEC EDGAR XBRL."
+      },
+      "sec_revenue_period_end": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "SEC Revenue Period End",
+        "description": "Fiscal period end date (YYYY-MM-DD) for SEC annual revenue."
+      },
+      "sec_revenue_yoy_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "SEC Revenue YoY (%)",
+        "description": "Year-over-year percentage revenue growth from restated 10-K periods."
+      },
+      "sec_annual_fcf_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "SEC Annual FCF (USD)",
+        "description": "Latest annual Operating Cash Flow minus CapEx in USD."
+      },
+      "federal_awards_to_revenue_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Federal Awards / Revenue (%)",
+        "description": "Trailing federal contract obligations divided by SEC annual revenue * 100."
+      },
+      "open_solicitations": {
+        "type": "array",
+        "title": "SAM.gov Open Solicitations",
+        "description": "Matching active federal solicitations when a runtime samApiKey is supplied.",
+        "items": {
+          "type": "object"
+        }
+      },
+      "sam_status": {
+        "type": "string",
+        "title": "SAM.gov Status",
+        "enum": [
+          "ok",
+          "skipped_no_api_key",
+          "rate_limited",
+          "error"
+        ],
+        "description": "Execution status of optional SAM.gov BYOK enrichment."
+      },
+      "sources_queried": {
+        "type": "array",
+        "title": "Sources Queried",
+        "description": "List of upstream data sources consulted.",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Federal Contractor Dossiers",
+      "description": "USAspending contract obligations joined with SEC EDGAR XBRL revenue concentration",
+      "transformation": {
+        "fields": [
+          "query",
+          "status",
+          "billable",
+          "recipient_name",
+          "uei",
+          "total_contract_obligations_usd",
+          "sec_ticker",
+          "sec_annual_revenue_usd",
+          "federal_awards_to_revenue_pct",
+          "award_count_returned",
+          "sam_status"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": {
+            "label": "Query",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "billable": {
+            "label": "Billable",
+            "format": "boolean"
+          },
+          "recipient_name": {
+            "label": "Recipient",
+            "format": "text"
+          },
+          "uei": {
+            "label": "UEI",
+            "format": "text"
+          },
+          "total_contract_obligations_usd": {
+            "label": "Contract Obligations (USD)",
+            "format": "number"
+          },
+          "sec_ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "sec_annual_revenue_usd": {
+            "label": "SEC Revenue (USD)",
+            "format": "number"
+          },
+          "federal_awards_to_revenue_pct": {
+            "label": "Gov / Rev %",
+            "format": "number"
+          },
+          "award_count_returned": {
+            "label": "Awards",
+            "format": "number"
+          },
+          "sam_status": {
+            "label": "SAM Status",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
