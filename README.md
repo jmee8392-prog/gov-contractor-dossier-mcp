@@ -1,3 +1,22 @@
+# USAspending & Federal Contractor Diligence API (MCP)
+
+Generate a structured **federal contractor diligence dossier** in one call—automatically joining **USAspending.gov contract/grant awards**, **SEC EDGAR XBRL revenue concentration**, and optional **SAM.gov open solicitations** matched by primary NAICS code.
+
+Built for GovCon capture teams, financial analysts, and AI agents (Claude, Cursor, ChatGPT, Codex) that need verified government contract data without stitching together three separate federal APIs.
+
+### What each dossier returns
+- **Federal award history:** Recent USAspending.gov contracts (and optional grants) over your chosen lookback window (`lookbackDays`).
+- **Revenue concentration:** Cross-referenced SEC EDGAR 10-K revenue to see how exposed a public contractor is to federal spend.
+- **Active pipeline (optional):** Pass a runtime `samApiKey` to enrich with live SAM.gov solicitations matching the contractor's NAICS code (cleanly skipped when omitted).
+- **Pay only for real results:** **$0.02 per valid dossier** ($20 / 1,000). Unknown entities, empty upstreams, and discovery calls are **$0.00 (unbilled)**.
+
+### Common Use Cases
+- Pre-call GovCon BD research on prime contractors, teaming partners, and competitors.
+- Assessing federal contract dependency for public defense, IT, and healthcare stocks.
+- Feeding grounded USAspending and SAM.gov data directly into autonomous research agents.
+
+---
+
 # Federal Contractor Diligence Dossier MCP (`gov-contractor-dossier-mcp`)
 
 [![gov-contractor-dossier MCP connector](https://glama.ai/mcp/connectors/io.github.jmee8392-prog/gov-contractor-dossier/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.jmee8392-prog/gov-contractor-dossier)
